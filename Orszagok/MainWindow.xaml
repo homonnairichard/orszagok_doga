@@ -1,0 +1,69 @@
+﻿<Window x:Class="Orszagok.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Orszagok"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="600">
+    <Grid>
+        <Menu>
+            <MenuItem Header="_Fájl">
+                <MenuItem x:Name="miOpen"
+                    Header="Megnyitás" Click="BtnKiiratas_Click"/>
+            </MenuItem>
+            <MenuItem x:Name="miAbout"
+                Header="Európaiak" Click="BTNEUKiir_Click"/>
+        </Menu>
+        <Label x:Name="ON_Felirat" Content="ORSZÁGOK NÉPESSÉGE" Margin="145,25,191,378"/>
+        <DataGrid x:Name="dtgAdatok" Grid.Column="0" Margin="14,75,263,32" />
+        <GroupBox Header="Mit számoljak?" Padding="10" Margin="369,61,10,267">
+            <StackPanel Height="272">
+                <RadioButton x:Name="RbTobbMint10M"
+                     Content="10 milliónál több"
+                     GroupName="Nepesseg"
+                     Margin="0,0,0,6" Checked="RbTobbMint10M_Checked"/>
+                <RadioButton x:Name="RbLegfeljebb10M"
+                     Content="legfeljebb 10 millió"
+                     GroupName="Nepesseg" Checked="RbLegfeljebb10M_Checked"/>
+            </StackPanel>
+        </GroupBox>
+        <StackPanel Margin="374,208,10,-161">
+            <Grid Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="BtnMegszamol" Content="megszámol" Width="110" Height="28"/>
+                <TextBox x:Name="TbMegszamolEredmeny" Grid.Column="2" Height="28" VerticalContentAlignment="Center"/>
+            </Grid>
+
+            <TextBlock Text="legnagyobb/legkisebb népesség:" Margin="0,0,0,6"/>
+
+            <Grid Margin="0,0,0,26">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <ComboBox x:Name="CbLegnagyobbLegkisebb" Height="28" MinWidth="180">
+                    <ComboBoxItem Content="Legkisebb" Tag="min"/>
+                    <ComboBoxItem Content="Legnagyobb" Tag="max"/>
+                </ComboBox>
+                <Button x:Name="BTNLEGKiiratas" Grid.Column="2" Content="kiiratás" Width="90" Click="BtnLEGKiiratas_Click"/>
+            </Grid>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="BtnAtlagNepesseg" Content="átlag népesség" Height="32" Click="BtnAtlagNepesseg_Click"/>
+                <Button x:Name="BtnKilepes" Grid.Column="2" Content="kilépés" Height="32" Click="BtnKilepes_Click"/>
+            </Grid>
+        </StackPanel>
+
+    </Grid>
+</Window>
